@@ -1,16 +1,18 @@
 def find_saddle_points(matrix):
-    if not matrix or not matrix[0]:
+    n = len(matrix)
+    if n == 0:
         return []
 
-    n = len(matrix)
     row_mins = [min(row) for row in matrix]
+
     col_maxs = [max(matrix[i][j] for i in range(n)) for j in range(n)]
 
     saddle_points = []
     for i in range(n):
         for j in range(n):
-            if matrix[i][j] == row_mins[i] and matrix[i][j] == col_maxs[j]:
-                saddle_points.append((matrix[i][j], i, j))
+            val = matrix[i][j]
+            if val == row_mins[i] and val == col_maxs[j]:
+                saddle_points.append((val, i, j))
 
     return saddle_points
 
@@ -24,7 +26,7 @@ points = find_saddle_points(matrix)
 
 if points:
     print("Найденные седловые точки:")
-    for val, r, c in points:
-        print(f"Значение: {val} | Координаты (индексы с 0): строка {r}, столбец {c}")
+    for value, row, col in points:
+        print(f"Значение: {value} | Координаты (индексы с 0): [{row}][{col}] | Строка {row + 1}, столбец {col + 1}")
 else:
-    print("Седловых точек не найдено")
+    print("Седловые точки в матрице не найдены")
